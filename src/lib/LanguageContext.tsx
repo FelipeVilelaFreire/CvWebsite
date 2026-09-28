@@ -109,7 +109,7 @@ export const messages: Record<Locale, Messages> = {
       open: "Open",
     },
     langs: {
-      german:     { name: "Deutsch",   level: "A1",    note: "" },
+      german:     { name: "Deutsch",   level: "A2",    note: "" },
       english:    { name: "English",   level: "B2",    note: "TOEFL 78/120" },
       spanish:    { name: "Español",   level: "A1",    note: "" },
       portuguese: { name: "Português", level: "Native", note: "" },
@@ -120,7 +120,7 @@ export const messages: Record<Locale, Messages> = {
         hka: {
           role:        "Exchange student · Information Systems",
           period:      "September 2026 — Present",
-          description: "Academic exchange in Information Systems at Hochschule Karlsruhe, complementing my degree at UFF.",
+          description: "Academic exchange in Information Systems at Hochschule Karlsruhe in Karlsruhe, Germany, complementing my degree at UFF.",
         },
         prognum: {
           role:        "Front-end Intern",
@@ -219,7 +219,7 @@ export const messages: Record<Locale, Messages> = {
       open: "Abrir",
     },
     langs: {
-      german:     { name: "Alemão",    level: "A1",     note: "" },
+      german:     { name: "Alemão",    level: "A2",     note: "" },
       english:    { name: "Inglês",    level: "B2",     note: "TOEFL 78/120" },
       spanish:    { name: "Espanhol",  level: "A1",     note: "" },
       portuguese: { name: "Português", level: "Nativo", note: "" },
@@ -230,7 +230,7 @@ export const messages: Record<Locale, Messages> = {
         hka: {
           role:        "Intercâmbio acadêmico · Sistemas de Informação",
           period:      "Setembro 2026 — Presente",
-          description: "Intercâmbio acadêmico em Sistemas de Informação na Hochschule Karlsruhe, complementando a formação na UFF.",
+          description: "Intercâmbio acadêmico em Sistemas de Informação na Hochschule Karlsruhe, em Karlsruhe, Alemanha, complementando a formação na UFF.",
         },
         prognum: {
           role:        "Estagiário Front-end",
@@ -334,7 +334,7 @@ export const messages: Record<Locale, Messages> = {
       open: "Öffnen",
     },
     langs: {
-      german:     { name: "Deutsch",       level: "A1",          note: "" },
+      german:     { name: "Deutsch",       level: "A2",          note: "" },
       english:    { name: "Englisch",      level: "B2",          note: "TOEFL 78/120" },
       spanish:    { name: "Spanisch",      level: "A1",          note: "" },
       portuguese: { name: "Portugiesisch", level: "Muttersprache", note: "" },
@@ -345,7 +345,7 @@ export const messages: Record<Locale, Messages> = {
         hka: {
           role:        "Austauschstudent · Informationssysteme",
           period:      "September 2026 — Aktuell",
-          description: "Akademischer Austausch in Informationssystemen an der Hochschule Karlsruhe als Ergänzung zum Studium an der UFF.",
+          description: "Akademischer Austausch in Informationssystemen an der Hochschule Karlsruhe in Karlsruhe, Deutschland, als Ergänzung zum Studium an der UFF.",
         },
         prognum: {
           role:        "Front-end Praktikant",
@@ -449,7 +449,7 @@ export const messages: Record<Locale, Messages> = {
       open: "Abrir",
     },
     langs: {
-      german:     { name: "Alemán",    level: "A1",     note: "" },
+      german:     { name: "Alemán",    level: "A2",     note: "" },
       english:    { name: "Inglés",    level: "B2",     note: "TOEFL 78/120" },
       spanish:    { name: "Español",   level: "A1",     note: "" },
       portuguese: { name: "Portugués", level: "Nativo", note: "" },
@@ -460,7 +460,7 @@ export const messages: Record<Locale, Messages> = {
         hka: {
           role:        "Estudiante de intercambio · Sistemas de Información",
           period:      "Septiembre 2026 — Presente",
-          description: "Intercambio académico en Sistemas de Información en la Hochschule Karlsruhe, complementando la carrera en la UFF.",
+          description: "Intercambio académico en Sistemas de Información en la Hochschule Karlsruhe, en Karlsruhe, Alemania, complementando la carrera en la UFF.",
         },
         prognum: {
           role:        "Pasante Front-end",

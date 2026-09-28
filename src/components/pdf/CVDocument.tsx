@@ -6,7 +6,7 @@ import {
 import { type Messages } from "@/lib/LanguageContext";
 import { personal, companies, toefl } from "@/data/personal";
 import { SKILL_GROUPS } from "@/data/skills";
-import { hobbymap, prognum, sonho, synrax } from "@/data/projects";
+import { hobbymap, royalprime, sonho, synrax } from "@/data/projects";
 
 const C = {
   cyan:      "#06b6d4",
@@ -80,6 +80,24 @@ const s = StyleSheet.create({
     fontSize: 6, color: C.cyan, backgroundColor: C.cyanLight,
     paddingHorizontal: 3, paddingVertical: 1, borderRadius: 2, marginLeft: 5,
   },
+  profileBox: {
+    marginTop: 8,
+    paddingTop: 8,
+    borderTopWidth: 0.3,
+    borderTopColor: C.border,
+  },
+  profileTitle: {
+    fontSize: 5.8,
+    fontFamily: "Helvetica-Bold",
+    color: C.cyan,
+    letterSpacing: 1.2,
+    marginBottom: 3,
+  },
+  profileText: {
+    fontSize: 7,
+    color: C.dark,
+    lineHeight: 1.35,
+  },
 
   // ─────────────────────────────────────────────────────────────────────
   // BODY 1 — Experience (60%) | Skills + Certs + Hobbies (40%)
@@ -146,10 +164,10 @@ const s = StyleSheet.create({
     paddingHorizontal: 5, paddingVertical: 2,
   },
 
-  // Hobbies
-  hobbyItem:   { marginBottom: 6 },
-  hobbyLabel:  { fontSize: 7.5, fontFamily: "Helvetica-Bold", color: C.dark, marginBottom: 2 },
-  hobbyDetail: { fontSize: 7, color: C.muted, lineHeight: 1.4 },
+  // Hiring focus
+  focusItem:   { marginBottom: 6 },
+  focusLabel:  { fontSize: 7.5, fontFamily: "Helvetica-Bold", color: C.dark, marginBottom: 2 },
+  focusDetail: { fontSize: 7, color: C.muted, lineHeight: 1.4 },
 
   // ─────────────────────────────────────────────────────────────────────
   // BODY 2 — Projects (full width, 2×2 grid)
@@ -195,7 +213,30 @@ const s = StyleSheet.create({
 const trunc = (str: string, max: number) =>
   str.length > max ? str.slice(0, max).trimEnd() + "…" : str;
 
-const PDF_SKILLS = SKILL_GROUPS;
+const PDF_SKILLS = SKILL_GROUPS
+  .filter(group => group.label !== "IAs")
+  .map(group => ({
+    ...group,
+    skills: group.skills.slice(0, group.label === "Productivity & Design" ? 4 : 6),
+  }));
+
+const PROFILE_SUMMARY =
+  "Junior fullstack developer focused on React, TypeScript, Next.js, React Native, Django/FastAPI, and PostgreSQL. Experience building multi-surface products, internal financial software, API integrations, dashboards, offline-first PWAs, and operational tools with a strong product mindset.";
+
+const TECH_FOCUS = [
+  {
+    label: "Product engineering",
+    detail: "Turns real workflows into web, mobile, admin, backend, and data features.",
+  },
+  {
+    label: "Backend-aware frontend",
+    detail: "Works with contracts, API clients, validation, view models, and typed UI flows.",
+  },
+  {
+    label: "Career target",
+    detail: "Seeking junior/entry-level software engineering roles in product teams.",
+  },
+];
 
 // Real pixel dimensions of each logo (w × h)
 const LOGO_ASPECT: Record<string, number> = {
@@ -267,6 +308,10 @@ export default function CVDocument({ t, photoUrl, baseUrl }: Props) {
                 );
               })}
             </View>
+            <View style={s.profileBox}>
+              <Text style={s.profileTitle}>PROFESSIONAL PROFILE</Text>
+              <Text style={s.profileText}>{PROFILE_SUMMARY}</Text>
+            </View>
           </View>
         </View>
 
@@ -275,8 +320,8 @@ export default function CVDocument({ t, photoUrl, baseUrl }: Props) {
 
           {/* Left 60% — Experience & Education */}
           <View style={s.colExp}>
-            <Text style={[s.secTitle, s.secFirst]}>{t.sections.experience.toUpperCase()}</Text>
-            {(["hka", "prognum", "uff", "santo_inacio", "escola"] as const).map(key => {
+            <Text style={[s.secTitle, s.secFirst]}>PROFESSIONAL EXPERIENCE</Text>
+            {(["prognum"] as const).map(key => {
               const item = t.timeline.items[key];
               const sz   = logoSize(key);
               return (
@@ -292,6 +337,29 @@ export default function CVDocument({ t, photoUrl, baseUrl }: Props) {
                       </View>
                       <Text style={s.tlRole}>{item.role}</Text>
                       <Text style={s.tlDesc}>{trunc(item.description, 200)}</Text>
+                    </View>
+                  </View>
+                </View>
+              );
+            })}
+
+            <Text style={s.secTitle}>EDUCATION</Text>
+            {(["hka", "uff"] as const).map(key => {
+              const item = t.timeline.items[key];
+              const sz   = logoSize(key);
+              return (
+                <View key={key} style={s.tlItem} wrap={false}>
+                  <View style={s.tlTop}>
+                    <View style={s.tlLogoBox}>
+                      <Image src={logos[key]} style={sz} />
+                    </View>
+                    <View style={s.tlBody}>
+                      <View style={s.tlHeadRow}>
+                        <Text style={s.tlCompany}>{companies[key]}</Text>
+                        <Text style={s.tlPeriod}>{item.period}</Text>
+                      </View>
+                      <Text style={s.tlRole}>{item.role}</Text>
+                      <Text style={s.tlDesc}>{trunc(item.description, 190)}</Text>
                     </View>
                   </View>
                 </View>
@@ -319,20 +387,19 @@ export default function CVDocument({ t, photoUrl, baseUrl }: Props) {
               <Text style={s.certScore}>{toefl.score}</Text>
             </View>
 
-            <Text style={s.secTitle}>{t.sections.hobbies.toUpperCase()}</Text>
-            <View style={s.hobbyItem}>
-              <Text style={s.hobbyLabel}>{t.hobbies.sport.label}</Text>
-              <Text style={s.hobbyDetail}>{t.hobbies.sport.tags.join(", ")}</Text>
-            </View>
-            <View style={s.hobbyItem}>
-              <Text style={s.hobbyLabel}>{t.hobbies.music.label}</Text>
-              <Text style={s.hobbyDetail}>{t.hobbies.music.tags.join(", ")}</Text>
-            </View>
-            <View style={s.hobbyItem}>
-              <Text style={s.hobbyLabel}>{t.hobbies.volunteer.label}</Text>
-              <Text style={s.hobbyDetail}>{t.hobbies.volunteer.tags.join(", ")}</Text>
-              <Text style={s.hobbyDetail}>{t.hobbies.volunteer.org} · Ipanema, RJ</Text>
-            </View>
+            <Text style={s.secTitle}>HIRING FOCUS</Text>
+            {TECH_FOCUS.slice(0, 2).map(item => (
+              <View key={item.label} style={s.focusItem}>
+                <Text style={s.focusLabel}>{item.label}</Text>
+                <Text style={s.focusDetail}>{item.detail}</Text>
+              </View>
+            ))}
+            {TECH_FOCUS.slice(2).map(item => (
+              <View key={item.label} style={s.focusItem}>
+                <Text style={s.focusLabel}>{item.label}</Text>
+                <Text style={s.focusDetail}>{item.detail}</Text>
+              </View>
+            ))}
 
           </View>
         </View>
@@ -364,16 +431,16 @@ export default function CVDocument({ t, photoUrl, baseUrl }: Props) {
                 <Text style={s.projDesc}>{t.projects.hobbymap.description}</Text>
               </View>
 
-              {/* Synrax */}
+              {/* RoyalPrime */}
               <View style={s.projItem} wrap={false}>
                 <View style={s.projTop}>
-                  <Link src={synrax.url} style={s.projName}>Synrax</Link>
+                  <Link src={royalprime.github || ""} style={s.projName}>RoyalPrime</Link>
                   <View style={s.projBadges}>
-                    <Text style={[s.projBadge, { color: C.orange, backgroundColor: C.orangeBg }]}>SaaS / B2B</Text>
+                    <Text style={[s.projBadge, { color: C.orange, backgroundColor: C.orangeBg }]}>Commerce</Text>
                   </View>
                 </View>
-                <Text style={s.projStack}>{synrax.stack.join(" · ")}</Text>
-                <Text style={s.projDesc}>{t.projects.synrax.description}</Text>
+                <Text style={s.projStack}>{royalprime.stack.join(" · ")}</Text>
+                <Text style={s.projDesc}>{t.projects.royalprime.description}</Text>
               </View>
 
             </View>
@@ -381,16 +448,16 @@ export default function CVDocument({ t, photoUrl, baseUrl }: Props) {
             {/* Projects right column */}
             <View style={s.projColRight}>
 
-              {/* Prognum */}
+              {/* Synrax */}
               <View style={s.projItem} wrap={false}>
                 <View style={s.projTop}>
-                  <Text style={s.projName}>Prognum</Text>
-                  <Text style={[s.projBadge, { color: C.muted, backgroundColor: C.bg }]}>
-                    {t.projects.professional}
-                  </Text>
+                  <Link src={synrax.url || synrax.github || ""} style={s.projName}>Synrax</Link>
+                  <View style={s.projBadges}>
+                    <Text style={[s.projBadge, { color: C.orange, backgroundColor: C.orangeBg }]}>SaaS / B2B</Text>
+                  </View>
                 </View>
-                <Text style={s.projStack}>{prognum.stack.join(" · ")}</Text>
-                <Text style={s.projDesc}>{t.projects.prognum.description}</Text>
+                <Text style={s.projStack}>{synrax.stack.join(" · ")}</Text>
+                <Text style={s.projDesc}>{t.projects.synrax.description}</Text>
               </View>
 
               {/* Sonho dos Pés */}
