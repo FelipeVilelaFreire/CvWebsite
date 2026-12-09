@@ -10,10 +10,10 @@ export default function LanguagesSection() {
   const { t } = useLanguage();
 
   const items = [
-    { key: "english" as const,    code: "EN" },
-    { key: "german" as const,     code: "DE" },
-    { key: "portuguese" as const, code: "PT" },
-    { key: "spanish" as const,    code: "ES" },
+    { key: "english" as const,    flag: "gb" },
+    { key: "german" as const,     flag: "de" },
+    { key: "portuguese" as const, flag: "br" },
+    { key: "spanish" as const,    flag: "es" },
   ] as const;
 
   return (
@@ -29,7 +29,7 @@ export default function LanguagesSection() {
           </motion.p>
 
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 items-stretch">
-            {items.map(({ key, code }, i) => {
+            {items.map(({ key, flag }, i) => {
               const lang = t.langs[key];
               return (
                 <motion.div
@@ -41,11 +41,8 @@ export default function LanguagesSection() {
                 >
                   <GlassCard className="h-full">
                     <div className="p-3 sm:p-6 text-center flex flex-col items-center justify-center gap-1.5 sm:gap-2 h-full">
-                      <div className="inline-flex items-center justify-center w-9 h-9 sm:w-12 sm:h-12 rounded-xl bg-zinc-100 border border-zinc-200 dark:bg-white/[0.10] dark:border-white/[0.20] transition-colors duration-300">
-                        <span className="text-sm font-bold tracking-widest text-zinc-600 dark:text-white/85 transition-colors duration-300">
-                          {code}
-                        </span>
-                      </div>
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img src={`/flags/${flag}.svg`} alt="" width={48} height={32} className="block w-10 sm:w-[3.2rem] h-auto aspect-[3/2] object-cover rounded-md shadow-md ring-1 ring-black/10 dark:ring-white/20 transition-transform duration-300 hover:scale-110" />
                       <div className="text-zinc-900 dark:text-white font-semibold text-sm transition-colors duration-300">
                         {lang.name}
                       </div>

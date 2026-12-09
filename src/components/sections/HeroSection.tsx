@@ -65,14 +65,16 @@ export default function HeroSection() {
             {/* Row 1 — info strip */}
             <div className="grid grid-cols-3 divide-x divide-black/[0.08] dark:divide-white/[0.18]">
               <div className="flex items-center justify-center gap-1 px-1.5 sm:px-4 py-2.5">
-                <span className="flex-shrink-0 text-[9px] sm:text-[10px] font-bold tracking-widest px-1 sm:px-1.5 py-0.5 rounded-md bg-zinc-100 border border-zinc-200 text-zinc-500 dark:bg-white/[0.12] dark:border-white/[0.20] dark:text-white/65 transition-colors duration-300">BR</span>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src="/flags/br.svg" alt="" width={24} height={16} className="flex-shrink-0 block w-[1.35rem] sm:w-[1.65rem] h-auto aspect-[3/2] object-cover rounded-[3px] shadow-sm ring-1 ring-black/10 dark:ring-white/20" />
                 <span className="text-[10px] sm:text-xs font-medium text-zinc-700 dark:text-zinc-200 leading-tight text-center transition-colors duration-300">{t.hero.nationality}</span>
               </div>
               <div className="flex items-center justify-center px-1.5 sm:px-4 py-2.5">
                 <span className="text-[10px] sm:text-xs font-medium text-zinc-700 dark:text-zinc-200 leading-tight text-center transition-colors duration-300">{t.hero.age}</span>
               </div>
               <div className="flex items-center justify-center gap-1 px-1.5 sm:px-4 py-2.5">
-                <span className="flex-shrink-0 text-[9px] sm:text-[10px] font-bold tracking-widest px-1 sm:px-1.5 py-0.5 rounded-md bg-zinc-100 border border-zinc-200 text-zinc-500 dark:bg-white/[0.12] dark:border-white/[0.20] dark:text-white/65 transition-colors duration-300">EU</span>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src="/flags/eu.svg" alt="" width={24} height={16} className="flex-shrink-0 block w-[1.35rem] sm:w-[1.65rem] h-auto aspect-[3/2] object-cover rounded-[3px] shadow-sm ring-1 ring-black/10 dark:ring-white/20" />
                 <span className="text-[10px] sm:text-xs font-medium text-zinc-700 dark:text-zinc-200 leading-tight text-center transition-colors duration-300">{t.hero.citizenship}</span>
               </div>
             </div>

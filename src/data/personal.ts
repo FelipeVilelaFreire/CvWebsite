@@ -1,6 +1,15 @@
+/** Data de nascimento (ano, mês 1-12, dia). A idade é calculada a partir dela, nunca digitada. */
+export const birthDate = { year: 2004, month: 10, day: 25 } as const;
+
+export function calculateAge(today: Date = new Date()): number {
+  const { year, month, day } = birthDate;
+  const hadBirthday = today.getMonth() + 1 > month || (today.getMonth() + 1 === month && today.getDate() >= day);
+  return today.getFullYear() - year - (hadBirthday ? 0 : 1);
+}
+
 export const personal = {
   name:     "Felipe Vilela Freire",
-  age:      21,
+  age:      calculateAge(),
   email:    "felipe.vilela.freire@gmail.com",
   linkedin: "https://linkedin.com/in/felipevilelafreire786721336",
   github:   "https://github.com/FelipeVilelaFreire",

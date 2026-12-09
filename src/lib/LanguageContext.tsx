@@ -69,6 +69,7 @@ export interface Messages {
     closeDetails?: string;
     intro?: string;
     githubLabel: string;
+    accessPlatform: string;
     status?: { live: string; inProgress: string };
     hobbymap: ProjectCaseMessages;
     royalprime: ProjectCaseMessages;
@@ -109,7 +110,7 @@ export const messages: Record<Locale, Messages> = {
       open: "Open",
     },
     langs: {
-      german:     { name: "Deutsch",   level: "A2",    note: "" },
+      german:     { name: "German",    level: "A1.2",  note: "studying toward A2" },
       english:    { name: "English",   level: "B2",    note: "TOEFL 78/120" },
       spanish:    { name: "Español",   level: "A1",    note: "" },
       portuguese: { name: "Português", level: "Native", note: "" },
@@ -130,7 +131,7 @@ export const messages: Record<Locale, Messages> = {
         uff: {
           role:        "Information Systems",
           period:      "2023.2 — 2027.2",
-          description: "Bachelor's degree in Information Systems at one of Brazil's leading public research universities.",
+          description: "B.Sc. in Information Systems (in progress). Academic performance index (CR): 7.8/10. Coursework in software engineering, web development, data structures, databases, and data visualization.",
         },
         escola: {
           role:        "Primary Education · 1st to 6th grade",
@@ -152,6 +153,7 @@ export const messages: Record<Locale, Messages> = {
       detailsLabel: "case study",
       closeDetails: "Close project details",
       githubLabel: "GitHub",
+      accessPlatform: "Access the platform",
       intro: "Selected products that demonstrate how I approach real workflows across frontend, backend, data, and operations.",
       status: { live: "Live", inProgress: "In development" },
       hobbymap: {
@@ -219,7 +221,7 @@ export const messages: Record<Locale, Messages> = {
       open: "Abrir",
     },
     langs: {
-      german:     { name: "Alemão",    level: "A2",     note: "" },
+      german:     { name: "Alemão",    level: "A1.2",   note: "estudando para A2" },
       english:    { name: "Inglês",    level: "B2",     note: "TOEFL 78/120" },
       spanish:    { name: "Espanhol",  level: "A1",     note: "" },
       portuguese: { name: "Português", level: "Nativo", note: "" },
@@ -240,7 +242,7 @@ export const messages: Record<Locale, Messages> = {
         uff: {
           role:        "Sistemas de Informação",
           period:      "2023.2 — 2027.2",
-          description: "Bacharelado em Sistemas de Informação na UFF, uma das principais universidades públicas de pesquisa do Brasil.",
+          description: "Bacharelado em Sistemas de Informação (em andamento). CR: 7,8/10. Formação em engenharia de software, desenvolvimento web, estruturas de dados, bancos de dados e visualização de dados.",
         },
         escola: {
           role:        "Ensino Fundamental · 1° ao 6° ano",
@@ -260,6 +262,7 @@ export const messages: Record<Locale, Messages> = {
       personal:     "Pessoal",
       viewDetails:  "Detalhes",
       githubLabel: "GitHub",
+      accessPlatform: "Acessar a plataforma",
       builtWith:    "Feito com",
       synrax: {
         subtitle:         "Plataforma SaaS de Recuperação de Receita & Automação",
@@ -334,7 +337,7 @@ export const messages: Record<Locale, Messages> = {
       open: "Öffnen",
     },
     langs: {
-      german:     { name: "Deutsch",       level: "A2",          note: "" },
+      german:     { name: "Deutsch",       level: "A1.2",        note: "auf dem Weg zu A2" },
       english:    { name: "Englisch",      level: "B2",          note: "TOEFL 78/120" },
       spanish:    { name: "Spanisch",      level: "A1",          note: "" },
       portuguese: { name: "Portugiesisch", level: "Muttersprache", note: "" },
@@ -355,7 +358,7 @@ export const messages: Record<Locale, Messages> = {
         uff: {
           role:        "Informationssysteme",
           period:      "2023.2 — 2027.2",
-          description: "Bachelor-Studium in Informationssystemen an der UFF, einer der führenden öffentlichen Forschungsuniversitäten Brasiliens.",
+          description: "Bachelor-Studium in Informationssystemen (laufend). Akademischer Leistungsindex (CR): 7,8/10. Studieninhalte: Software Engineering, Webentwicklung, Datenstrukturen, Datenbanken und Datenvisualisierung.",
         },
         escola: {
           role:        "Grundschule · 1. bis 6. Klasse",
@@ -375,6 +378,7 @@ export const messages: Record<Locale, Messages> = {
       personal:     "Persönlich",
       viewDetails:  "Details",
       githubLabel: "GitHub",
+      accessPlatform: "Plattform öffnen",
       builtWith:    "Gebaut mit",
       synrax: {
         subtitle:         "SaaS-Plattform für Umsatzzurückgewinnung & Automatisierung",
@@ -449,7 +453,7 @@ export const messages: Record<Locale, Messages> = {
       open: "Abrir",
     },
     langs: {
-      german:     { name: "Alemán",    level: "A2",     note: "" },
+      german:     { name: "Alemán",    level: "A1.2",   note: "estudiando hacia A2" },
       english:    { name: "Inglés",    level: "B2",     note: "TOEFL 78/120" },
       spanish:    { name: "Español",   level: "A1",     note: "" },
       portuguese: { name: "Portugués", level: "Nativo", note: "" },
@@ -470,7 +474,7 @@ export const messages: Record<Locale, Messages> = {
         uff: {
           role:        "Sistemas de Información",
           period:      "2023.2 — 2027.2",
-          description: "Licenciatura en Sistemas de Información en la UFF, una de las principales universidades públicas de investigación de Brasil.",
+          description: "Grado en Sistemas de Información (en curso). Índice de rendimiento académico (CR): 7,8/10. Formación en ingeniería de software, desarrollo web, estructuras de datos, bases de datos y visualización de datos.",
         },
         escola: {
           role:        "Educación Primaria · 1° a 6° grado",
@@ -490,6 +494,7 @@ export const messages: Record<Locale, Messages> = {
       personal:     "Personal",
       viewDetails:  "Detalles",
       githubLabel: "GitHub",
+      accessPlatform: "Acceder a la plataforma",
       builtWith:    "Construido con",
       synrax: {
         subtitle:         "Plataforma SaaS de Recuperación de Ingresos y Automatización",
@@ -556,7 +561,7 @@ const LanguageContext = createContext<LangCtx>({
 });
 
 export function LanguageProvider({ children }: { children: ReactNode }) {
-  const [locale, setLocale] = useState<Locale>("en");
+  const [locale, setLocale] = useState<Locale>("pt");
   return (
     <LanguageContext.Provider value={{ locale, setLocale, t: messages[locale] }}>
       {children}
