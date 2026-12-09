@@ -32,13 +32,22 @@ export default function CertificationsSection() {
           >
             <GlassCard>
               <div className="p-4 sm:p-5 flex flex-col sm:flex-row items-start sm:items-center gap-4 sm:gap-5">
-                {/* Logo */}
-                <div className="flex-shrink-0 w-24 h-9 sm:w-28 sm:h-11 flex items-center justify-center">
+                {/* Logos: marca do ETS (emissor) + logotipo do exame */}
+                <div className="flex-shrink-0 flex items-center gap-3 sm:gap-4">
                   <img
-                    src="/logos/toefl.svg"
-                    alt="TOEFL iBT"
-                    className="w-full h-full object-contain dark:invert transition-[filter] duration-300"
+                    src="/logos/ets.png"
+                    alt="ETS"
+                    width={44}
+                    height={44}
+                    className="h-10 w-10 sm:h-12 sm:w-12 rounded-xl object-cover shadow-md ring-1 ring-black/10 dark:ring-white/20"
                   />
+                  <div className="w-24 h-9 sm:w-28 sm:h-11 flex items-center justify-center">
+                    <img
+                      src="/logos/toefl.svg"
+                      alt="TOEFL iBT"
+                      className="w-full h-full object-contain dark:invert transition-[filter] duration-300"
+                    />
+                  </div>
                 </div>
 
                 {/* Info */}
