@@ -16,7 +16,7 @@ const LANG_OPTIONS: { code: Locale; label: string; native: string }[] = [
 
 export default function PrintModal({ onClose }: { onClose: () => void }) {
   const { locale } = useLanguage();
-  const [selected, setSelected] = useState<Locale>(locale);
+  const [selected, setSelected] = useState<Locale>(locale || "pt");
   const [loading, setLoading]   = useState(false);
   const [mounted, setMounted]   = useState(false);
   useEffect(() => setMounted(true), []);
@@ -25,14 +25,18 @@ export default function PrintModal({ onClose }: { onClose: () => void }) {
     setLoading(true);
     try {
       const { pdf } = await import("@react-pdf/renderer");
-      const { default: CVDocument } = await import("@/components/pdf/CVDocument");
+      const { default: CVDocument } = selected === "pt"
+        ? await import("@/components/pdf/CVDocumentPTBR")
+        : await import("@/components/pdf/CVDocument");
       const React = await import("react");
 
       const baseUrl  = window.location.origin;
       const photoUrl = `${baseUrl}${personal.photo}`;
-      const blob = await pdf(
-        React.createElement(CVDocument, { t: messages[selected], photoUrl, baseUrl }) as React.ReactElement<never>
-      ).toBlob();
+      const pdfProps = selected === "pt"
+        ? { photoUrl }
+        : { t: messages[selected], locale: selected, photoUrl, baseUrl };
+      const DocumentComponent = CVDocument as unknown as React.ComponentType<Record<string, unknown>>;
+      const blob = await pdf(React.createElement(DocumentComponent, pdfProps) as unknown as React.ReactElement<never>).toBlob();
 
       const url = URL.createObjectURL(blob);
       const a   = document.createElement("a");

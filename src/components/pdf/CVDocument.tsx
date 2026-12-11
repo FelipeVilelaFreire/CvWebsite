@@ -3,14 +3,13 @@ import React from "react";
 import {
   Document, Page, Text, View, Image, Link, StyleSheet,
 } from "@react-pdf/renderer";
-import { type Messages } from "@/lib/LanguageContext";
+import { type Locale, type Messages } from "@/lib/LanguageContext";
 import { personal, companies, toefl } from "@/data/personal";
-import { SKILL_GROUPS } from "@/data/skills";
 import { hobbymap, royalprime, sonho, synrax } from "@/data/projects";
 
 const C = {
-  cyan:      "#06b6d4",
-  cyanLight: "#ecfeff",
+  cyan:      "#315a78",
+  cyanLight: "#eef3f6",
   dark:      "#18181b",
   muted:     "#71717a",
   border:    "#e4e4e7",
@@ -133,6 +132,7 @@ const s = StyleSheet.create({
 
   // Timeline
   tlItem:   { marginBottom: 12 },
+  tlItemCompact: { marginBottom: 8 },
   tlTop:    { flexDirection: "row", alignItems: "flex-start" },
   tlLogoBox: {
     width: 64, height: 28,
@@ -168,6 +168,7 @@ const s = StyleSheet.create({
   focusItem:   { marginBottom: 6 },
   focusLabel:  { fontSize: 7.5, fontFamily: "Helvetica-Bold", color: C.dark, marginBottom: 2 },
   focusDetail: { fontSize: 7, color: C.muted, lineHeight: 1.4 },
+  focusMeta: { fontSize: 6.8, color: C.muted, lineHeight: 1.35 },
 
   // ─────────────────────────────────────────────────────────────────────
   // BODY 2 — Projects (full width, 2×2 grid)
@@ -206,37 +207,94 @@ const s = StyleSheet.create({
     paddingHorizontal: 5, paddingVertical: 2,
     borderRadius: 3, marginLeft: 4,
   },
-  projStack: { fontSize: 7, color: C.cyan, marginBottom: 3 },
+  projStack: { fontSize: 7, color: C.muted, marginBottom: 3 },
   projDesc:  { fontSize: 7, color: C.muted, lineHeight: 1.45 },
 });
 
 const trunc = (str: string, max: number) =>
   str.length > max ? str.slice(0, max).trimEnd() + "…" : str;
 
-const PDF_SKILLS = SKILL_GROUPS
-  .filter(group => group.label !== "IAs")
-  .map(group => ({
-    ...group,
-    skills: group.skills.slice(0, group.label === "Productivity & Design" ? 4 : 6),
-  }));
+const PDF_SKILLS = [
+  { label: "Frontend", skills: "React, TypeScript, Next.js, React Native" },
+  { label: "Backend & APIs", skills: "Python, Django, FastAPI, REST APIs" },
+  { label: "Data", skills: "PostgreSQL, PostGIS, data processing scripts" },
+  { label: "Tools", skills: "Git, GitHub, Docker, Figma, Vercel" },
+];
 
 const PROFILE_SUMMARY =
-  "Junior fullstack developer focused on React, TypeScript, Next.js, React Native, Django/FastAPI, and PostgreSQL. Experience building multi-surface products, internal financial software, API integrations, dashboards, offline-first PWAs, and operational tools with a strong product mindset.";
+  "Software Developer and Information Systems student based in Karlsruhe, with professional experience building React and TypeScript interfaces and hands-on work across Python, APIs, data processing, and fullstack products. I connect product requirements, users, data, and engineering layers to deliver maintainable digital solutions.";
 
 const TECH_FOCUS = [
   {
-    label: "Product engineering",
-    detail: "Turns real workflows into web, mobile, admin, backend, and data features.",
+    label: "Professional profile",
+    detail: "Frontend engineering, fullstack product development, APIs, data workflows, and digital products.",
   },
   {
-    label: "Backend-aware frontend",
-    detail: "Works with contracts, API clients, validation, view models, and typed UI flows.",
-  },
-  {
-    label: "Career target",
-    detail: "Seeking junior/entry-level software engineering roles in product teams.",
+    label: "Work eligibility",
+    detail: "EU citizen based in Karlsruhe, Germany.",
   },
 ];
+
+const PT_BR_COPY = {
+  webCvLabel: "CV online",
+  location: "Karlsruhe, Alemanha",
+  citizenship: "Cidadão da União Europeia",
+  portfolio: "Portfólio disponível online",
+  profileTitle: "PERFIL PROFISSIONAL",
+  experience: "EXPERIÊNCIA PROFISSIONAL",
+  education: "FORMAÇÃO ACADÊMICA",
+  hiringFocus: "FOCO PROFISSIONAL",
+  targetRoles: "Perfil profissional",
+  targetRolesDetail: "Engenharia front-end, desenvolvimento de produtos fullstack, APIs, fluxos de dados e produtos digitais.",
+  workEligibility: "Disponibilidade",
+  workEligibilityDetail: "Cidadão da União Europeia, atualmente baseado em Karlsruhe, Alemanha.",
+  skills: [
+    { label: "Front-end", skills: "React, TypeScript, Next.js, React Native" },
+    { label: "Back-end e APIs", skills: "Python, Django, FastAPI, APIs REST" },
+    { label: "Dados", skills: "PostgreSQL, PostGIS, scripts de processamento de dados" },
+    { label: "Ferramentas", skills: "Git, GitHub, Docker, Figma, Vercel" },
+  ],
+  summary: "Desenvolvedor de Software e estudante de Sistemas de Informação, baseado em Karlsruhe, com experiência profissional em React e TypeScript e prática em Python, APIs, processamento de dados e produtos fullstack. Conecto requisitos de produto, usuários, dados e camadas de engenharia para construir soluções digitais organizadas e sustentáveis.",
+  experienceDetail: "Desenvolvimento front-end em React e TypeScript para software financeiro empresarial, com consumo de APIs internas, construção de interfaces para fluxos de negócio e apoio a dashboards operacionais. Também desenvolvi scripts em Python para extração, tratamento e processamento de dados, trabalhando com requisitos reais e usuários internos.",
+  projectLabels: {
+    hobbymap: "Plataforma baseada em localização",
+    royalprime: "Plataforma de comércio",
+    synrax: "Fluxos SaaS / B2B",
+    sonho: "PWA com funcionamento offline",
+  },
+  projectDetails: {
+    hobbymap: "Construção das interfaces web, mobile e administrativa, lógica compartilhada entre clientes, fluxos para instrutores, rotas protegidas, recursos de mapa e localização e integração de armazenamento de mídia.",
+    royalprime: "Construção de catálogo, checkout, pedidos, entregas, estoque, administração e fluxos de clientes, com regras orientadas pelo backend e contratos tipados para a interface.",
+    synrax: "Desenvolvimento de dashboards, fluxos de negócio, integrações de API e webhooks, dados em PostgreSQL e fundamentos de automação por WhatsApp.",
+    sonho: "Construção de uma ferramenta interna de vendas mobile-first, com busca instantânea, leitura de QR Code, armazenamento offline e sincronização com Google Sheets.",
+  },
+  live: "Online",
+} as const;
+
+const PDF_EDUCATION = ["hka", "uff"] as const;
+
+const PROJECT_EVIDENCE = {
+  hobbymap: {
+    label: "Location-based platform",
+    stack: hobbymap.stack.join(" · "),
+    detail: "Built web/mobile/admin surfaces, shared client logic, provider flows, protected routes, map/location features, and media storage integration.",
+  },
+  royalprime: {
+    label: "Commerce platform",
+    stack: royalprime.stack.join(" · "),
+    detail: "Built catalog, checkout, order, delivery, inventory, admin, and client flows with backend-aware rules and typed UI contracts.",
+  },
+  synrax: {
+    label: "SaaS / B2B workflows",
+    stack: synrax.stack.join(" · "),
+    detail: "Worked on dashboards, business workflows, API/webhook integrations, PostgreSQL-backed data flows, and WhatsApp automation foundations.",
+  },
+  sonho: {
+    label: "Offline-first PWA",
+    stack: sonho.stack.join(" · "),
+    detail: "Built a mobile-first internal sales tool with instant search, QR-code scanning, offline storage, and Google Sheets synchronization.",
+  },
+};
 
 // Real pixel dimensions of each logo (w × h)
 const LOGO_ASPECT: Record<string, number> = {
@@ -257,9 +315,18 @@ function logoSize(key: string): { width: number; height: number } {
   return { width: BOX_H * a, height: BOX_H };
 }
 
-interface Props { t: Messages; photoUrl: string; baseUrl: string }
+interface Props { t: Messages; photoUrl: string; baseUrl: string; locale?: Locale }
 
-export default function CVDocument({ t, photoUrl, baseUrl }: Props) {
+export default function CVDocument({ t, photoUrl, baseUrl, locale = "en" }: Props) {
+  const copy = locale === "pt" ? PT_BR_COPY : null;
+  const pdfSkills = copy?.skills ?? PDF_SKILLS;
+  const profileSummary = copy?.summary ?? PROFILE_SUMMARY;
+  const techFocus = copy
+    ? [
+        { label: copy.targetRoles, detail: copy.targetRolesDetail },
+        { label: copy.workEligibility, detail: copy.workEligibilityDetail },
+      ]
+    : TECH_FOCUS;
   const logos: Record<string, string> = {
     hka:          `${baseUrl}/logos/hka.svg`,
     prognum:      `${baseUrl}/logos/Prognum.png`,
@@ -279,7 +346,7 @@ export default function CVDocument({ t, photoUrl, baseUrl }: Props) {
             <Text style={s.name}>{personal.name}</Text>
             <Text style={s.subtitle}>{t.hero.subtitle}</Text>
             <View style={s.webCvRow}>
-              <Text style={s.webCvLabel}>CV Web</Text>
+              <Text style={s.webCvLabel}>{copy?.webCvLabel ?? "CV Web"}</Text>
               <Link src="https://felipefreire-cv.vercel.app/" style={s.webCvLink}>
                 felipefreire-cv.vercel.app
               </Link>
@@ -290,9 +357,9 @@ export default function CVDocument({ t, photoUrl, baseUrl }: Props) {
               <Link src={personal.github}   style={s.cLink}>GitHub</Link>
             </View>
             <View style={s.badgeRow}>
-              <Text style={s.badge}>BR  {t.hero.nationality}</Text>
-              <Text style={s.badge}>{t.hero.age}</Text>
-              <Text style={s.badge}>EU  {t.hero.citizenship}</Text>
+              <Text style={s.badge}>{copy?.location ?? "Karlsruhe, Germany"}</Text>
+              <Text style={s.badge}>{copy?.citizenship ?? "EU citizen"}</Text>
+              <Text style={s.badge}>{copy?.portfolio ?? "Portfolio available online"}</Text>
             </View>
             <View style={s.langStrip}>
               <Text style={s.langStripLabel}>{t.sections.languages.toUpperCase()}</Text>
@@ -309,8 +376,8 @@ export default function CVDocument({ t, photoUrl, baseUrl }: Props) {
               })}
             </View>
             <View style={s.profileBox}>
-              <Text style={s.profileTitle}>PROFESSIONAL PROFILE</Text>
-              <Text style={s.profileText}>{PROFILE_SUMMARY}</Text>
+              <Text style={s.profileTitle}>{copy?.profileTitle ?? "PROFESSIONAL PROFILE"}</Text>
+              <Text style={s.profileText}>{profileSummary}</Text>
             </View>
           </View>
         </View>
@@ -320,7 +387,7 @@ export default function CVDocument({ t, photoUrl, baseUrl }: Props) {
 
           {/* Left 60% — Experience & Education */}
           <View style={s.colExp}>
-            <Text style={[s.secTitle, s.secFirst]}>PROFESSIONAL EXPERIENCE</Text>
+            <Text style={[s.secTitle, s.secFirst]}>{copy?.experience ?? "PROFESSIONAL EXPERIENCE"}</Text>
             {(["prognum"] as const).map(key => {
               const item = t.timeline.items[key];
               const sz   = logoSize(key);
@@ -336,15 +403,15 @@ export default function CVDocument({ t, photoUrl, baseUrl }: Props) {
                         <Text style={s.tlPeriod}>{item.period}</Text>
                       </View>
                       <Text style={s.tlRole}>{item.role}</Text>
-                      <Text style={s.tlDesc}>{trunc(item.description, 200)}</Text>
+                      <Text style={s.tlDesc}>{trunc(copy?.experienceDetail ?? item.description, copy ? 360 : 200)}</Text>
                     </View>
                   </View>
                 </View>
               );
             })}
 
-            <Text style={s.secTitle}>EDUCATION</Text>
-            {(["hka", "uff"] as const).map(key => {
+            <Text style={s.secTitle}>{copy?.education ?? "EDUCATION"}</Text>
+            {PDF_EDUCATION.map(key => {
               const item = t.timeline.items[key];
               const sz   = logoSize(key);
               return (
@@ -371,10 +438,10 @@ export default function CVDocument({ t, photoUrl, baseUrl }: Props) {
           <View style={s.colSide}>
 
             <Text style={[s.secTitle, s.secFirst]}>{t.sections.skills.toUpperCase()}</Text>
-            {PDF_SKILLS.map(group => (
+            {pdfSkills.map(group => (
               <View key={group.label} style={s.skillGroup}>
                 <Text style={s.skillLabel}>{group.label}</Text>
-                <Text style={s.skillList}>{group.skills.map(sk => sk.name).join(", ")}</Text>
+                <Text style={s.skillList}>{group.skills}</Text>
               </View>
             ))}
 
@@ -387,19 +454,14 @@ export default function CVDocument({ t, photoUrl, baseUrl }: Props) {
               <Text style={s.certScore}>{toefl.score}</Text>
             </View>
 
-            <Text style={s.secTitle}>HIRING FOCUS</Text>
-            {TECH_FOCUS.slice(0, 2).map(item => (
+            <Text style={s.secTitle}>{copy?.hiringFocus ?? "HIRING FOCUS"}</Text>
+            {techFocus.map(item => (
               <View key={item.label} style={s.focusItem}>
                 <Text style={s.focusLabel}>{item.label}</Text>
                 <Text style={s.focusDetail}>{item.detail}</Text>
               </View>
             ))}
-            {TECH_FOCUS.slice(2).map(item => (
-              <View key={item.label} style={s.focusItem}>
-                <Text style={s.focusLabel}>{item.label}</Text>
-                <Text style={s.focusDetail}>{item.detail}</Text>
-              </View>
-            ))}
+            <Text style={s.focusMeta}>TOEFL iBT: {toefl.score}</Text>
 
           </View>
         </View>
@@ -424,11 +486,11 @@ export default function CVDocument({ t, photoUrl, baseUrl }: Props) {
                     >
                       hobbymap.com.br
                     </Link>
-                    <Text style={[s.projBadge, { color: C.green,  backgroundColor: C.greenBg  }]}>Live</Text>
+                  <Text style={[s.projBadge, { color: C.green,  backgroundColor: C.greenBg  }]}>{copy?.live ?? "Live"}</Text>
                   </View>
                 </View>
-                <Text style={s.projStack}>{hobbymap.stack.join(" · ")}</Text>
-                <Text style={s.projDesc}>{t.projects.hobbymap.description}</Text>
+                <Text style={s.projStack}>{PROJECT_EVIDENCE.hobbymap.stack}</Text>
+                <Text style={s.projDesc}>{copy?.projectDetails.hobbymap ?? PROJECT_EVIDENCE.hobbymap.detail}</Text>
               </View>
 
               {/* RoyalPrime */}
@@ -436,11 +498,11 @@ export default function CVDocument({ t, photoUrl, baseUrl }: Props) {
                 <View style={s.projTop}>
                   <Link src={royalprime.github || ""} style={s.projName}>RoyalPrime</Link>
                   <View style={s.projBadges}>
-                    <Text style={[s.projBadge, { color: C.orange, backgroundColor: C.orangeBg }]}>Commerce</Text>
+                    <Text style={[s.projBadge, { color: C.orange, backgroundColor: C.orangeBg }]}>{copy?.projectLabels.royalprime ?? PROJECT_EVIDENCE.royalprime.label}</Text>
                   </View>
                 </View>
-                <Text style={s.projStack}>{royalprime.stack.join(" · ")}</Text>
-                <Text style={s.projDesc}>{t.projects.royalprime.description}</Text>
+                <Text style={s.projStack}>{PROJECT_EVIDENCE.royalprime.stack}</Text>
+                <Text style={s.projDesc}>{copy?.projectDetails.royalprime ?? PROJECT_EVIDENCE.royalprime.detail}</Text>
               </View>
 
             </View>
@@ -453,11 +515,11 @@ export default function CVDocument({ t, photoUrl, baseUrl }: Props) {
                 <View style={s.projTop}>
                   <Link src={synrax.url || synrax.github || ""} style={s.projName}>Synrax</Link>
                   <View style={s.projBadges}>
-                    <Text style={[s.projBadge, { color: C.orange, backgroundColor: C.orangeBg }]}>SaaS / B2B</Text>
+                    <Text style={[s.projBadge, { color: C.orange, backgroundColor: C.orangeBg }]}>{copy?.projectLabels.synrax ?? PROJECT_EVIDENCE.synrax.label}</Text>
                   </View>
                 </View>
-                <Text style={s.projStack}>{synrax.stack.join(" · ")}</Text>
-                <Text style={s.projDesc}>{t.projects.synrax.description}</Text>
+                <Text style={s.projStack}>{PROJECT_EVIDENCE.synrax.stack}</Text>
+                <Text style={s.projDesc}>{copy?.projectDetails.synrax ?? PROJECT_EVIDENCE.synrax.detail}</Text>
               </View>
 
               {/* Sonho dos Pés */}
@@ -465,11 +527,11 @@ export default function CVDocument({ t, photoUrl, baseUrl }: Props) {
                 <View style={s.projTop}>
                   <Text style={s.projName}>Sonho dos Pés</Text>
                   <Text style={[s.projBadge, { color: C.muted, backgroundColor: C.bg }]}>
-                    {t.projects.personal}
+                    {copy?.projectLabels.sonho ?? PROJECT_EVIDENCE.sonho.label}
                   </Text>
                 </View>
-                <Text style={s.projStack}>{sonho.stack.join(" · ")}</Text>
-                <Text style={s.projDesc}>{t.projects.sonho.description}</Text>
+                <Text style={s.projStack}>{PROJECT_EVIDENCE.sonho.stack}</Text>
+                <Text style={s.projDesc}>{copy?.projectDetails.sonho ?? PROJECT_EVIDENCE.sonho.detail}</Text>
               </View>
 
             </View>
